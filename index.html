@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8ee">
+<title>For You, Daniela 🩷</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 25px 15px 45px;
+  background: linear-gradient(145deg, #fff4f8, #f8e5ed, #fff8f5);
+  color: #654653;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.falling-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.fall-item {
+  position: absolute;
+  top: -40px;
+  animation: fall linear forwards;
+  opacity: .7;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: auto;
+}
+
+.intro, .letter {
+  background: rgba(255,250,252,.96);
+  border: 1px solid #f0dce5;
+  border-radius: 24px;
+  box-shadow: 0 18px 55px rgba(151,91,117,.12);
+}
+
+.intro { text-align: center; padding: 48px 24px; }
+
+.eyebrow {
+  color: #ad7890;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.big-heart {
+  font-size: 58px;
+  margin: 15px 0;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse { 50% { transform: scale(1.12); } }
+
+h1 {
+  color: #c66f91;
+  font-size: clamp(29px, 7vw, 42px);
+  font-weight: normal;
+  margin: 8px 0 12px;
+}
+
+.intro p {
+  line-height: 1.8;
+  color: #8b6877;
+  max-width: 420px;
+  margin: 0 auto 24px;
+}
+
+.open-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 24px;
+  color: white;
+  background: #c66f91;
+  cursor: pointer;
+  font: 15px Georgia, serif;
+}
+
+.letter {
+  display: none;
+  margin-top: 20px;
+  padding: clamp(22px, 6vw, 42px);
+  animation: appear .8s ease both;
+}
+
+.letter.visible { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  text-align: center;
+  color: #c66f91;
+  font-size: 25px;
+  font-weight: normal;
+}
+
+.stickers {
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: 8px;
+  margin: 20px 0;
+}
+
+.photo-card {
+  margin: 22px 0 28px;
+  padding: 14px;
+  text-align: center;
+  background: #fff2f7;
+  border-radius: 17px;
+}
+
+.photo-card img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 11px;
+}
+
+.photo-card figcaption {
+  color: #a77c8f;
+  font: 12px Arial, sans-serif;
+  margin-top: 10px;
+}
+
+.divider {
+  text-align: center;
+  color: #d9aabd;
+  margin: 28px 0;
+  letter-spacing: 4px;
+}
+
+.music {
+  background: #fff2f7;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  margin: 26px 0;
+}
+
+.music h3 { color: #c66f91; font-size: 18px; }
+
+.music p {
+  color: #806574;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.spotify-player {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.message {
+  color: #604b56;
+  font-size: 16px;
+  line-height: 1.95;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.message p { margin: 0 0 20px; }
+
+.signature {
+  color: #c66f91;
+  text-align: right;
+  font-size: 19px;
+  font-style: italic;
+  margin-top: 26px;
+}
+
+.footer {
+  text-align: center;
+  color: #b58da0;
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="falling-container" id="fallingContainer"></div>
+
+<main class="page">
+<section class="intro">
+  <div class="eyebrow">A little something for you</div>
+  <div class="big-heart">🩷</div>
+  <h1>For Daniela...</h1>
+  <p>Some things are easier to write when I can take my time choosing every word.</p>
+  <button class="open-button" id="openLetter">Open your letter 💌</button>
+</section>
+
+<article class="letter" id="letter">
+  <h2 class="section-title">A letter for you</h2>
+  <div class="stickers">🧡 🤍 🩷</div>
+
+  <figure class="photo-card">
+    <img src="photo.jpg" alt="A favorite memory">
+    <figcaption>One of my favorite memories with you 🩷</figcaption>
+  </figure>
+
+  <div class="divider">— 🩷 —</div>
+
+  <section class="music">
+    <h3>🎵 A song for you</h3>
+    <p><strong>How Would You Feel (Paean)</strong></p>
+    <p>Because some songs say what words sometimes cannot. 🩷</p>
+    <iframe
+      class="spotify-player"
+      src="https://open.spotify.com/embed/track/6PJ8FF6UR8FZXfEvpHkIVN?utm_source=generator"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </section>
+
+  <div class="divider">— 🩷 —</div>
+
+  <section class="message">
+    <p>After last night, gusto kong sabihin this properly kasi hindi sapat ang simpleng mahal kita lang para iparamdam sa iyo kung gaano ka kahalaga sa akin. We met last year and for that short moment everything felt so right and I still think about how lucky I was to have crossed paths with you. Then umalis ako and I know I left you hanging. I know I hurt you in ways I can't fully fix overnight and even months. I know it left you with so many doubts and fears and questions that I can't blame you for being careful now. Ako ang may kasalanan noon and I take full responsibility for that. Nirerespeto ko kung bakit mahirap para sa iyo na magtiwala ulit. You have every right to guard your heart and take your time because you deserve someone who makes you feel completely safe and sure every single day. And I want to be that person for you.</p>
+
+    <p>We went through so much apart but here we are and that alone means so much to me. And believe me when I say hindi ko ito sasayangin. I will never take this second chance for granted. Andito ako. Not just on the easy days when everything is happy and light peroo especially on the hard days when things get messy man or when your doubts creep in. Whatever life throws at u...us, kahit gaano pa kahirap ang mga araw, I want u and "us" to face it together at gagawin ko ang lahat para hindi mo muling maramdaman na mag-isa ka.</p>
+
+    <p>I love you, baby because with you everything just feels right in a way I can't really explain, e. You bring so much peace into my life that I didn't even realize I was missing until you came along (ang jeje ko). Sa tuwing nandiyan ka parang gumagaan agad ang mundo ko kahit ang bigat and stressing ng araw ko. You make me excited for tomorrow and for the future, baby. You make me want to do better and be better not because I have to but because you inspire me to. I want to build something real and lasting and beautiful and I can't imagine doing that with anyone else but sika. You make my world brighter just by being you and you make me feel likeeee I finally have a home wherever you are. Di kantu umin inom adunnn ahaayyyyy HAHAHAHAH pero seryoso.</p>
+
+    <p>I love you, Daniela. More than words can say, more than you'll ever know. Kaya thank you for being patient with me, and thank you for just being with me even when it was and still isn't easy. I will keep proving to you that I am here to stay. I am here for the late night talks and the early mornings. Sa mga tahimik mo mang araw and the loud ones too. For your good days and your bad days and every day in between. You are my favorite person and my greatest blessing (im an atheist and blessing doesn't always mean it comes from God). And every day from now on, I will make sure you never have to question how much you mean to me. Ikaw lang talaga. Always and only you, baby.🩷</p>
+  </section>
+
+  <div class="signature">I love you and I can't help it 💐🩷</div>
+  <div class="footer">Made with care, just for you.</div>
+</article>
+</main>
+
+<script>
+const openButton = document.getElementById("openLetter");
+const letter = document.getElementById("letter");
+
+openButton.addEventListener("click", () => {
+  letter.classList.add("visible");
+  openButton.textContent = "Your letter is open 🩷";
+  openButton.disabled = true;
+  letter.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+const container = document.getElementById("fallingContainer");
+const symbols = ["🌸", "🌷", "🩷", "✨", "💗", "🦋"];
+
+function createFallingItem() {
+  const item = document.createElement("span");
+  item.className = "fall-item";
+  item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.fontSize = (14 + Math.random() * 13) + "px";
+
+  const duration = 7 + Math.random() * 6;
+  item.style.animationDuration = duration + "s";
+  container.appendChild(item);
+
+  setTimeout(() => item.remove(), duration * 1000);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(createFallingItem, 850);
+}
+</script>
+</body>
+</html>
